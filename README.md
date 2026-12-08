@@ -38,13 +38,11 @@ The project pipeline consists of four main stages:
 - A **decoder-only Transformer** learns to predict the next action given the previous states and actions.
 - Coarse search determines reasonable architectural bounds (e.g., depth, heads, embedding dimension).
 - **Hyperparameter optimization (HPO)**:
-  - A [coarse grained HPO](./architecture_search.md) is done to select the baseline network architecture.
-  - A [finer grained HPO](./nni_hpo.md) is then performed using [NNI](https://nni.readthedocs.io/).
+  - A [coarse grained HPO](./docs/architecture_search.md) is done to select the baseline network architecture.
+  - A [finer grained HPO](./docs/nni_hpo.md) is then performed using [NNI](https://nni.readthedocs.io/).
 
 ### <span style="color: darkviolet;">4. Evaluation & Generalization</span> :video_game:
-- The trained model is compared with the expert in:
-  - The **original environment**, and  
-  - **Altered-gravity** variants (±10%).
+- The trained model is compared with the expert in the original environment, where the seeds for environment initialization fall outside the ones used for training data generation.
 
 <p align="center">
   <img src="data/media/pipeline_expanded.svg" alt="Pipeline Diagram" width="750">
@@ -53,9 +51,9 @@ The project pipeline consists of four main stages:
 
 ## Results
 
-Check [here](./baseline_vs_expert.md) for the full comparison between the baseline transformer model vs the expert.
+Check [here](./docs/baseline_vs_expert.md) for the full comparison between the baseline transformer model vs the expert.
 
-Figure 4 shows the mean rewards (for 10 different environment seeds) and their standard deviations — for the two best transformer models — as the context window (sequence length) during deployment is varied. The best model (ny546) performs on par with the expert.
+Figure 4 shows the mean rewards (for 10 different environment seeds) and their standard deviations (for the two best transformer models) as the context window (sequence length) during deployment is varied. The best model (ny546) performs on par with the expert.
 
 <figure style="display: inline-block; text-align: center;">
   <p align="center"><img src="results/plots/baseline_vs_expert/baseline-v1_infer_seq_len.svg" alt="Transformer Pilot" width="100%"></p>
@@ -67,21 +65,24 @@ Figure 4 shows the mean rewards (for 10 different environment seeds) and their s
 Although the best model was **trained with sequence length = 14**, it achieved **higher returns during deployment** when the inference context was **shortened to 6**.
 
 > **Hypothesis:**  
-> Shorter inference contexts act as a *regularizer*, limiting the propagation of compounding errors and reducing the influence of outdated states — mitigating distribution-shift noise common in imitation learning.
+> Shorter inference contexts act as a *regularizer*, limiting the propagation of compounding errors and reducing the influence of outdated states, possibly mitigating distribution-shift noise common in imitation learning.
 
 This effect parallels known findings in sequence modeling (e.g., *Press et al., 2022; Chen et al., 2021*) but has rarely been examined in control tasks.
 
 ## Reproducing the Experiments
 
 ```bash
-# 1. Generate expert trajectories
-bash scripts/generate_expert_data.sh
+# 0. Generate expert trajectories samples
+python scripts/run_expert_data_gen.py --env lunar
+
+# 1. Generate training dataset from expert trajectories
+python scripts/run_dataset_gen.py --env lunar
 
 # 2. Train the Transformer
-bash scripts/train_transformer.sh
+python scripts/run_train_transformer.py
 
 # 3. Evaluate generalization
-bash scripts/evaluate_generalization.sh
+python scripts/run_test_transformer.py
 ```
 
 ## Repository Structure
@@ -91,6 +92,7 @@ The repository is organized as follows:
 ```
 lunar-transformer-il/
 ├── configs/               # JSON experiment configs
+├── docs/                  # Detailed project documentation
 ├── data/
 │   ├── raw/               # Expert episodes
 │   └── processed/         # Tokenized sequences

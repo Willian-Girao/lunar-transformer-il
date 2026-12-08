@@ -41,7 +41,7 @@ To determine a suitable model configuration, I tested **increasingly complex net
 The simplest model fails to properly learn the task. Scaling the model size improves the correct rate on the held-out (evaluation) dataset but this leads the **more complex models to overfit the expert's distribution**, leading to poor deployment performance. **_Architecture A_** provides the **_best deployment performance_**, so it is chosen as the **baseline architecture** for finer-grained hyperparemeter optimization with NNI.
 
 <figure style="display: inline-block; text-align: center;">
-  <p align="center"><img src="./results/plots/average_reward_per_architecture.svg" alt="Architectures Comparison" width="100%"></p>
+  <p align="center"><img src="../results/plots/average_reward_per_architecture.svg" alt="Architectures Comparison" width="100%"></p>
   <p align="center"><i>Average reward per achitecture.</i></p>
 </figure>
 
@@ -52,38 +52,38 @@ In what follows we skip the plots for Architecture 0 for the sake of simplicity.
 ## Architecture A
 
 ### Performance Overview
-![](./results/plots/models_architecture_A_models_rewards_per_env_seed.svg)
+![](../results/plots/models_architecture_A_models_rewards_per_env_seed.svg)
 <p align="center"><i>Figure 1: Reward distribution across environment seeds for Architecture A.</i></p>
 
-![](./results/plots/models_architecture_A_top_3_models_reward_per_env.svg)
+![](../results/plots/models_architecture_A_top_3_models_reward_per_env.svg)
 <p align="center"><i>Figure 2: Top-3 performing Architecture A models based on mean reward per environment.</i></p>
 
 ### Varying Learning Rate
-![](./results/plots/models_architecture_A_training_metrics-varying_lr.svg)
+![](../results/plots/models_architecture_A_training_metrics-varying_lr.svg)
 <p align="center"><i>Figure 3: Training metrics for Architecture A with varying learning rates.</i></p>
 
-![](./results/plots/models_architecture_A_varying_lr_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_A_varying_lr_models_mean_std_reward.svg)
 <p align="center"><i>Figure 4: Effect of learning rate on mean and standard deviation of rewards.</i></p>
 
 ### Varying Dropout Probability
-![](./results/plots/models_architecture_A_training_metrics-varying_dropout.svg)
+![](../results/plots/models_architecture_A_training_metrics-varying_dropout.svg)
 <p align="center"><i>Figure 5: Training metrics for Architecture A with different dropout probabilities.</i></p>
 
-![](./results/plots/models_architecture_A_varying_dropout_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_A_varying_dropout_models_mean_std_reward.svg)
 <p align="center"><i>Figure 6: Dropout probability impact on model stability and reward variability.</i></p>
 
 ### Varying Epochs
-![](./results/plots/models_architecture_A_training_metrics-varying_epochs.svg)
+![](../results/plots/models_architecture_A_training_metrics-varying_epochs.svg)
 <p align="center"><i>Figure 7: Training curves of Architecture A for different training epochs.</i></p>
 
-![](./results/plots/models_architecture_A_varying_epoch_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_A_varying_epoch_models_mean_std_reward.svg)
 <p align="center"><i>Figure 8: Average reward and variance across epoch counts.</i></p>
 
 ### Varying Sequence Length
-![](./results/plots/models_architecture_A_training_metrics-varying_seq_len.svg)
+![](../results/plots/models_architecture_A_training_metrics-varying_seq_len.svg)
 <p align="center"><i>Figure 9: Training performance for different sequence lengths.</i></p>
 
-![](./results/plots/models_architecture_A_varying_seqlen_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_A_varying_seqlen_models_mean_std_reward.svg)
 <p align="center"><i>Figure 10: Influence of training sequence length on mean reward and generalization.</i></p>
 
 > **Summary:** Architecture A achieves **positive rewards** across several models (w41z1, n3w39, 694ih, and 04z7z), some **across several environment seeds**, indicating sufficient representational capacity to capture the task dynamics. Among these, the **top three models share** key hyperparameters: **learning rate = 1e-4**, **dropout = 0.2**, and **sequence length = 16**. Learning rates one order of magnitude higher or lower result in unstable or slow convergence. **Sequence lengths** shorter than 16 or longer than 20 are sub-optimal, suggesting that moderate temporal context benefits learning. **Training beyond 25 epochs** consistently leads to overfitting and degraded generalization. The **best-performing model (04z7z)** uses the configuration **_learning rate = 1e-4, dropout probability = 0.2, sequence lenght = 16, and epochs = 25_** and represents a strong balance between learning speed and stability.
@@ -91,38 +91,38 @@ In what follows we skip the plots for Architecture 0 for the sake of simplicity.
 ## Architecture B
 
 ### Performance Overview
-![](./results/plots/models_architecture_B_models_rewards_per_env_seed.svg)
+![](../results/plots/models_architecture_B_models_rewards_per_env_seed.svg)
 <p align="center"><i>Figure 11: Reward distribution across environment seeds for Architecture B.</i></p>
 
-![](./results/plots/models_architecture_B_top_3_models_reward_per_env.svg)
+![](../results/plots/models_architecture_B_top_3_models_reward_per_env.svg)
 <p align="center"><i>Figure 12: Top-3 performing Architecture B models based on mean reward per environment.</i></p>
 
 ### Varying Learning Rate
-![](./results/plots/models_architecture_B_training_metrics-varying_lr.svg)
+![](../results/plots/models_architecture_B_training_metrics-varying_lr.svg)
 <p align="center"><i>Figure 13: Training metrics for Architecture B with varying learning rates.</i></p>
 
-![](./results/plots/models_architecture_B_varying_lr_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_B_varying_lr_models_mean_std_reward.svg)
 <p align="center"><i>Figure 14: Reward variability under different learning rates.</i></p>
 
 ### Varying Dropout Probability
-![](./results/plots/models_architecture_B_training_metrics-varying_dropout.svg)
+![](../results/plots/models_architecture_B_training_metrics-varying_dropout.svg)
 <p align="center"><i>Figure 15: Training metrics for Architecture B with different dropout probabilities.</i></p>
 
-![](./results/plots/models_architecture_B_varying_dropout_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_B_varying_dropout_models_mean_std_reward.svg)
 <p align="center"><i>Figure 16: Dropout impact on Architecture B reward stability.</i></p>
 
 ### Varying Epochs
-![](./results/plots/models_architecture_B_training_metrics-varying_epochs.svg)
+![](../results/plots/models_architecture_B_training_metrics-varying_epochs.svg)
 <p align="center"><i>Figure 17: Training progress for Architecture B across different epoch counts.</i></p>
 
-![](./results/plots/models_architecture_B_varying_epoch_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_B_varying_epoch_models_mean_std_reward.svg)
 <p align="center"><i>Figure 18: Reward consistency for Architecture B at varying training durations.</i></p>
 
 ### Varying Sequence Length
-![](./results/plots/models_architecture_B_training_metrics-varying_seq_len.svg)
+![](../results/plots/models_architecture_B_training_metrics-varying_seq_len.svg)
 <p align="center"><i>Figure 19: Training metrics for Architecture B with different sequence lengths.</i></p>
 
-![](./results/plots/models_architecture_B_varying_seqlen_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_B_varying_seqlen_models_mean_std_reward.svg)
 <p align="center"><i>Figure 20: Effect of sequence length on performance and reward variance.</i></p>
 
 > **Summary:** Architecture B achieves **positive rewards in only two models**, each producing a **single successful run**. While it consistently reaches **lower evaluation loss** and higher **correct rates** than Architecture A, this improvement **does not translate into better task performance**. The model likely **overfits the expert trajectory distribution**, that is, it imitates the expert’s actions more precisely on familiar states but struggles to recover when encountering unseen states during deployment. As in Architecture A, the most stable results occur with **learning rate = 1e-4** and **dropout = 0.2**, while **sequence lengths** around 16 promote better generalization. Similarly to what was observed with Architecture A, learning rates an order of magnitude above or below 1e-4 lead to unstable or slow convergence.
@@ -130,38 +130,38 @@ In what follows we skip the plots for Architecture 0 for the sake of simplicity.
 ## Architecture C
 
 ### Performance Overview
-![](./results/plots/models_architecture_C_models_rewards_per_env_seed.svg)
+![](../results/plots/models_architecture_C_models_rewards_per_env_seed.svg)
 <p align="center"><i>Figure 21: Reward distribution across environment seeds for Architecture C.</i></p>
 
-![](./results/plots/models_architecture_C_top_3_models_reward_per_env.svg)
+![](../results/plots/models_architecture_C_top_3_models_reward_per_env.svg)
 <p align="center"><i>Figure 22: Top-3 performing Architecture C models based on mean reward per environment.</i></p>
 
 ### Varying Learning Rate
-![](./results/plots/models_architecture_C_training_metrics-varying_lr.svg)
+![](../results/plots/models_architecture_C_training_metrics-varying_lr.svg)
 <p align="center"><i>Figure 23: Training metrics for Architecture C with varying learning rates.</i></p>
 
-![](./results/plots/models_architecture_C_varying_lr_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_C_varying_lr_models_mean_std_reward.svg)
 <p align="center"><i>Figure 24: Reward variability across learning rate settings for Architecture C.</i></p>
 
 ### Varying Dropout Probability
-![](./results/plots/models_architecture_C_training_metrics-varying_dropout.svg)
+![](../results/plots/models_architecture_C_training_metrics-varying_dropout.svg)
 <p align="center"><i>Figure 25: Training behavior under different dropout probabilities.</i></p>
 
-![](./results/plots/models_architecture_C_varying_dropout_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_C_varying_dropout_models_mean_std_reward.svg)
 <p align="center"><i>Figure 26: Dropout effects on reward mean and variance.</i></p>
 
 ### Varying Epochs
-![](./results/plots/models_architecture_C_training_metrics-varying_epochs.svg)
+![](../results/plots/models_architecture_C_training_metrics-varying_epochs.svg)
 <p align="center"><i>Figure 27: Training performance for Architecture C across epoch counts.</i></p>
 
-![](./results/plots/models_architecture_C_varying_epoch_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_C_varying_epoch_models_mean_std_reward.svg)
 <p align="center"><i>Figure 28: Reward distribution across different training durations.</i></p>
 
 ### Varying Sequence Length
-![](./results/plots/models_architecture_C_training_metrics-varying_seq_len.svg)
+![](../results/plots/models_architecture_C_training_metrics-varying_seq_len.svg)
 <p align="center"><i>Figure 29: Training results for different sequence lengths.</i></p>
 
-![](./results/plots/models_architecture_C_varying_seqlen_models_mean_std_reward.svg)
+![](../results/plots/models_architecture_C_varying_seqlen_models_mean_std_reward.svg)
 <p align="center"><i>Figure 30: Influence of training sequence length on reward magnitude and consistency.</i></p>
 
 > **Summary:** Architecture C **fails to achieve any positive-reward episodes**, likely for reasons similar to those observed in Architecture B, that is, **overfitting to the expert trajectory distribution** and limited robustness when acting autonomously. Despite its increased capacity, the model shows **no improvement in control performance**, suggesting that **_further depth and width primarily reinforce memorization_** rather than generalization. Consistent with previous results, the top three models share **learning rate = 1e-4**, **dropout = 0.2**, and **sequence length = 16**, with the best-performing configuration trained for **25 epochs**.

@@ -15,7 +15,7 @@ A second search round should be:
 This means the correct decision on where to focus next depends on the observed patterns from the first round.
 
 <p align="center">
-  <img src="results/hpo/top20_nni_1st_hpo.png" alt="Pipeline Diagram" width="2000">
+  <img src="../results/hpo/top20_nni_1st_hpo.png" alt="Pipeline Diagram" width="2000">
   <p align="center"><i>Figure 1: Top 20% trials during NNI HPO.</i></p>
 </p>
 
