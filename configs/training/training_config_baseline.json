@@ -7,5 +7,5 @@
     "progress": true,
     "subset_dataset": [false, 0],
     "epoch_eval": false,
-    "eval_dataset": "evaluation-gymnasium-ActorCritic-LunarLander-100-12-os.pt"
+    "eval_dataset": ""
 }

@@ -1,0 +1,11 @@
+{   
+    "dataset": "gymnasium-ActorCritic-LunarLander-1000-14-os.pt",
+    "learning_rate": 0.000793,
+    "batch_size": 64,
+    "data_shuffle": true,
+    "epochs": 60,
+    "progress": true,
+    "subset_dataset": [false, 0],
+    "epoch_eval": false,
+    "eval_dataset": ""
+}

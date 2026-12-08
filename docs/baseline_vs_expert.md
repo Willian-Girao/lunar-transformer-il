@@ -1,7 +1,7 @@
 In Figure 1 I show the expert's (accumulated) rewards in environments with different seeds. The seeds for the environment control the initial state of the lander (position, velocity, etc.) and the terrain generation (surface shape, landing pad location, etc). The seeds used for evaluation are in the range [1000, 1009] so that they fall outisde the range of seeds used to generate training data (i.e., the transformer hasn't seen these initial states nor the terrain shapes).
 
 <figure style="display: inline-block; text-align: center;">
-  <p align="center"><img src="results/plots/baseline_vs_expert/expert_rewards.svg" alt="Expert Pilot" width="100%"></p>
+  <p align="center"><img src="../results/plots/baseline_vs_expert/expert_rewards.svg" alt="Expert Pilot" width="100%"></p>
   <p align="center"><i>Figure 1: Expert's rewards on environments with different seeds.</i></p>
 </figure>
 
@@ -10,7 +10,7 @@ As expected, the expert is able to land in every environment instance, having a 
 In Figure 2 I show the rewards for four instances of the baseline model. Each instance is a transformer trained with the hyperparaneters selected from the HPO with NNI, each using a different random seed for parameters initialization. From the plot we see that the seed used parameter initialization has a huge impact in the final model, which shows how the training of these models is sensitive to their initialization in the parameter space.
 
 <figure style="display: inline-block; text-align: center;">
-  <p align="center"><img src="results/plots/baseline_vs_expert/baseline-v1_rewards.svg" alt="Transformer Pilot" width="100%"></p>
+  <p align="center"><img src="../results/plots/baseline_vs_expert/baseline-v1_rewards.svg" alt="Transformer Pilot" width="100%"></p>
   <p align="center"><i>Figure 2: Baseline transformer models' (different initialization seeds) rewards on environments with different seeds.</i></p>
 </figure>
 
@@ -35,7 +35,7 @@ Since there is no reason to assume that the optimal context window at deployment
 As it can be seen in Figure 3, a shorter context window (relative to the training length) yields better results. It not only improves the average but also considerably reduces the standard deviation (at the optimal length).
 
 <figure style="display: inline-block; text-align: center;">
-  <p align="center"><img src="results/plots/baseline_vs_expert/baseline-v1_infer_seq_len.svg" alt="Transformer Pilot" width="100%"></p>
+  <p align="center"><img src="../results/plots/baseline_vs_expert/baseline-v1_infer_seq_len.svg" alt="Transformer Pilot" width="100%"></p>
   <p align="center"><i>Figure 3: Baseline transformers perform better with smaller context window (relative to the training length, shown in red).</i></p>
 </figure>
 
